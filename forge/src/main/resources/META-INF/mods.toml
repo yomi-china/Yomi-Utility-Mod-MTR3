@@ -1,0 +1,41 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "GNU Lesser General Public License v3.0"
+
+[[mods]]
+modId = "mtryum"
+version = "${version}"
+displayName = "MTR Yomi Utility Mod"
+authors = "yomi_307"
+description = '''
+A MTR practical expansion by yomi_307.
+'''
+#logoFile = ""
+
+[[dependencies.mtryum]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.mtryum]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.mtryum]]
+modId = "architectury"
+mandatory = true
+versionRange = "[9.2.14,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.mtryum]]
+modId = "mtr"
+mandatory = true
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
