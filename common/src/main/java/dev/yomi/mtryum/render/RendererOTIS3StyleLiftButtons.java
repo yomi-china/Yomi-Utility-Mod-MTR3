@@ -40,8 +40,6 @@ public class RendererOTIS3StyleLiftButtons extends RendererAbstractLiftButtons<O
         this.floorScaleExtraReduction = 0.00015f;
         this.floorScaleMin = 0.0001f;
         this.arrowRenderMode = ArrowRenderMode.TEXTURE;
-        this.arrowUpText = "<";
-        this.arrowDownText = ">";
         this.singleButtonOffset = 0.06f;
         this.autoPadSingleDigit = true;
         this.enableCustomSpacing = true;
@@ -58,13 +56,12 @@ public class RendererOTIS3StyleLiftButtons extends RendererAbstractLiftButtons<O
 
         // 双电梯参数
         this.dualDisplayOffset = 0.1f;
-        this.dualFloorScaleTwoChars = 0.002f;
+        this.dualFloorScaleTwoChars = 0.0018f;
         this.dualFloorScaleThreeChars = 0.00085f;
         this.dualFloorScaleExtraReduction = 0.0001f;
         this.dualFloorScaleMin = 0.0001f;
-        this.dualArrowScale = 0.00025f;
-        this.dualArrowWidth = 0.073f;
-        this.dualArrowHeight = 0.073f;
+        this.dualArrowWidth = 0.045f;
+        this.dualArrowHeight = 0.045f;
     }
 
     @NotNull

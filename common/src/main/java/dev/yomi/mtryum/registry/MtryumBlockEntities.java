@@ -4,6 +4,7 @@ import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import dev.yomi.mtryum.Mtryum;
 import dev.yomi.mtryum.block.GlassLiftDoorBlock;
+import dev.yomi.mtryum.block.KoneMonospaceLiftButtonsBlockEntity;
 import dev.yomi.mtryum.block.LiftArrivalLightBlock;
 import dev.yomi.mtryum.block.LiftArrivalSoundPlayerEntity;
 import dev.yomi.mtryum.block.MLFMEntity;
@@ -89,6 +90,16 @@ public class MtryumBlockEntities {
             () -> new BlockEntityType<>(
                     OTIS3StyleLiftButtonsBlockEntity::new,
                     Set.of(MtryumBlocks.OTIS3_STYLE_LIFT_BUTTONS.get()),
+                    null
+            )
+    );
+
+    public static final RegistrySupplier<BlockEntityType<KoneMonospaceLiftButtonsBlockEntity>>
+            KONE_MONOSPACE_LIFT_BUTTONS_ENTITY = BLOCK_ENTITIES.register(
+            "kone_monospace_lift_buttons",
+            () -> new BlockEntityType<>(
+                    KoneMonospaceLiftButtonsBlockEntity::new,
+                    Set.of(MtryumBlocks.KONE_MONOSPACE_LIFT_BUTTONS.get()),
                     null
             )
     );

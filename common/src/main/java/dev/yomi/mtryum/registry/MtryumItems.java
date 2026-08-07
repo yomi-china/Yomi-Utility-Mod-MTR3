@@ -63,6 +63,10 @@ public class MtryumItems {
             "otis_3200_style_lift_buttons",
             () -> new BlockItem(MtryumBlocks.OTIS3_STYLE_LIFT_BUTTONS.get(), new Item.Properties())
     );
+    public static final RegistrySupplier<Item> KONE_MONOSPACE_LIFT_BUTTONS = ITEMS.register(
+            "kone_monospace_lift_buttons",
+            () -> new BlockItem(MtryumBlocks.KONE_MONOSPACE_LIFT_BUTTONS.get(), new Item.Properties())
+    );
     public static final RegistrySupplier<Item> LIFT_FLOOR_MONITOR = ITEMS.register(
             "lift_floor_monitor",
             () -> new BlockItem(MtryumBlocks.LIFT_FLOOR_MONITOR.get(), new Item.Properties())

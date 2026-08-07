@@ -19,7 +19,7 @@ public class RendererTKClassicLiftButtons extends RendererAbstractLiftButtons<TK
         this.arrowColor = 0xFFFF0000;
         this.buttonTintColor = 0xFFFFFF;
         this.fontName = "old-thyssenkrupp";
-        this.defaultFloorText = "JU";
+        this.defaultFloorText = "??";
         this.baseYOffset = -0.135f;
         this.floorNumberY = 0.645f;
         this.floorNumberXOffset = 0.49f;

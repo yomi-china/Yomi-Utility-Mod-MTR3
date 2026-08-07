@@ -13,6 +13,7 @@ import dev.yomi.mtryum.render.RenderGlassLiftDoor;
 import dev.yomi.mtryum.render.RenderMLFM;
 import dev.yomi.mtryum.render.RenderOpaqueLiftDoor;
 import dev.yomi.mtryum.render.RendererCustomFont;
+import dev.yomi.mtryum.render.RendererKoneMonospaceLiftButtons;
 import dev.yomi.mtryum.render.RendererLiftArrivalLight;
 import dev.yomi.mtryum.render.RendererMitsubishiStyleLiftButtons;
 import dev.yomi.mtryum.render.RendererOTIS3StyleLiftButtons;
@@ -70,6 +71,7 @@ public final class MtryumForgeClient {
         ItemBlockRenderTypes.setRenderLayer(MtryumBlocks.MITSUBISHI_STYLE_LIFT_BUTTONS.get(), RenderType.cutout());
         ItemBlockRenderTypes.setRenderLayer(MtryumBlocks.TK_STYLE_LIFT_BUTTONS.get(), RenderType.cutout());
         ItemBlockRenderTypes.setRenderLayer(MtryumBlocks.OTIS3_STYLE_LIFT_BUTTONS.get(), RenderType.cutout());
+        ItemBlockRenderTypes.setRenderLayer(MtryumBlocks.KONE_MONOSPACE_LIFT_BUTTONS.get(), RenderType.cutout());
         ItemBlockRenderTypes.setRenderLayer(MtryumBlocks.OPAQUE_LIFT_DOOR_1.get(), RenderType.cutout());
         ItemBlockRenderTypes.setRenderLayer(MtryumBlocks.GLASS_LIFT_DOOR_1.get(), RenderType.cutout());
     }
@@ -98,6 +100,10 @@ public final class MtryumForgeClient {
         BlockEntityRenderers.register(
                 MtryumBlockEntities.OTIS3_STYLE_LIFT_BUTTONS_ENTITY.get(),
                 context -> new RendererOTIS3StyleLiftButtons()
+        );
+        BlockEntityRenderers.register(
+                MtryumBlockEntities.KONE_MONOSPACE_LIFT_BUTTONS_ENTITY.get(),
+                context -> new RendererKoneMonospaceLiftButtons()
         );
         BlockEntityRenderers.register(
                 MtryumBlockEntities.OPAQUE_LIFT_DOOR_TILE_ENTITY.get(),

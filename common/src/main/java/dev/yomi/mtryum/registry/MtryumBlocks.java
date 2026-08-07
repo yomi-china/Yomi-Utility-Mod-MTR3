@@ -4,6 +4,7 @@ import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import dev.yomi.mtryum.Mtryum;
 import dev.yomi.mtryum.block.GlassLiftDoorBlock;
+import dev.yomi.mtryum.block.KoneMonospaceLiftButtonsBlock;
 import dev.yomi.mtryum.block.LiftArrivalLightBlock;
 import dev.yomi.mtryum.block.LiftArrivalSoundPlayerBlock;
 import dev.yomi.mtryum.block.MLFMBlock;
@@ -32,6 +33,8 @@ public class MtryumBlocks {
             "tk_style_lift_buttons", TKClassicLiftButtonsBlock::new);
     public static final RegistrySupplier<Block> OTIS3_STYLE_LIFT_BUTTONS = BLOCKS.register(
             "otis_3200_style_lift_buttons", OTIS3StyleLiftButtonsBlock::new);
+    public static final RegistrySupplier<Block> KONE_MONOSPACE_LIFT_BUTTONS = BLOCKS.register(
+            "kone_monospace_lift_buttons", KoneMonospaceLiftButtonsBlock::new);
     public static final RegistrySupplier<Block> OPAQUE_LIFT_DOOR_1 = BLOCKS.register(
             "opaque_lift_door_1", OpaqueLiftDoorBlock::new);
     public static final RegistrySupplier<Block> GLASS_LIFT_DOOR_1 = BLOCKS.register(

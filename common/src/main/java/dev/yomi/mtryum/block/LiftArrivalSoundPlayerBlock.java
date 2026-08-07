@@ -47,7 +47,7 @@ public class LiftArrivalSoundPlayerBlock extends BlockLiftButtons {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-        return type == MtryumBlockEntities.LIFT_ARRIVAL_SOUND_PLAYER_ENTITY ?
+        return type == MtryumBlockEntities.LIFT_ARRIVAL_SOUND_PLAYER_ENTITY.get() ?
                 (world.isClientSide ? null : (level1, blockPos, blockState, t) ->
                         LiftArrivalSoundPlayerEntity.LASPTick((LiftArrivalSoundPlayerEntity) t)) :
                 null;

@@ -76,7 +76,7 @@ public class RendererCustomFont {
         int currentX = 0;
         int currentY = 0;
         int maxRowHeight = 0;
-        int padding = 1; // 字符间填充
+        int padding = 1;
 
         for (char c : DEFAULT_CHAR_SET.toCharArray()) {
             MtryumCustomFontManager.FontTexture charTexture =
@@ -108,7 +108,6 @@ public class RendererCustomFont {
                     }
                 }
 
-                // 计算UV坐标
                 float u1 = (float) currentX / atlasWidth;
                 float v1 = (float) currentY / atlasHeight;
                 float u2 = (float) (currentX + charW) / atlasWidth;
@@ -132,7 +131,6 @@ public class RendererCustomFont {
         atlasImage.close();
     }
 
-    // 保持向后兼容的重载方法
     public static void renderText(
             PoseStack poseStack,
             MultiBufferSource buffer,
@@ -154,7 +152,7 @@ public class RendererCustomFont {
             int color,
             float x, float y, float z,
             float scale,
-            int light, // 已废弃：文字恒定以全亮度（LightTexture.FULL_BRIGHT）渲染，实现自发光，不再受环境光照影响
+            int light,
             boolean centered,
             String fontName,
             float characterSpacing,
@@ -178,32 +176,26 @@ public class RendererCustomFont {
         int blue = color & 0xFF;
         if (alpha == 0) alpha = 255;
 
-        // 计算文本总宽度（考虑字符间距）
         float totalWidth = 0;
         float spacingFactor = 0.8f;
 
-        // 如果启用了自定义间距，使用letterSpacingFactor
         if (letterSpacingFactor != 1.0f) {
             spacingFactor *= letterSpacingFactor;
         }
 
-        // 计算总宽度时考虑字符间距
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
             CharInfo info = renderer.charMap.get(c);
             if (info == null) continue;
             totalWidth += info.width * scale * spacingFactor;
 
-            // 除了最后一个字符，添加字符间距
             if (i < text.length() - 1) {
                 totalWidth += characterSpacing * scale;
             }
         }
 
-        // 调整起始位置
         float currentX = centered ? x - totalWidth / 2 : x;
 
-        // 设置渲染状态
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderTexture(0, renderer.fontAtlas);
         RenderSystem.enableBlend();
@@ -213,14 +205,11 @@ public class RendererCustomFont {
         Matrix4f matrix = poseStack.last().pose();
         VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.text(renderer.fontAtlas));
 
-        // 渲染每个字符（应用字符间距）
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
             CharInfo info = renderer.charMap.get(c);
             if (info == null) {
-                // 跳过不支持的字符，并添加默认间距
                 currentX += 5 * scale * spacingFactor;
-                // 如果不是最后一个字符，添加字符间距
                 if (i < text.length() - 1) {
                     currentX += characterSpacing * scale;
                 }
@@ -230,7 +219,6 @@ public class RendererCustomFont {
             float charWidth = info.width * scale;
             float charHeight = info.height * scale;
 
-            // 渲染字符四边形
             vertexConsumer.vertex(matrix, currentX, y + charHeight, z)
                     .color(red, green, blue, alpha)
                     .uv(info.u1, info.v2)
@@ -259,10 +247,8 @@ public class RendererCustomFont {
                     .uv2(LightTexture.FULL_BRIGHT)
                     .endVertex();
 
-            // 移动到下一个字符位置
             currentX += charWidth * spacingFactor;
 
-            // 如果不是最后一个字符，添加字符间距
             if (i < text.length() - 1) {
                 currentX += characterSpacing * scale;
             }

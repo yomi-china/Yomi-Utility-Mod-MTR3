@@ -41,6 +41,7 @@ public class MtryumItemGroups {
                         output.accept(new ItemStack(MtryumItems.MITSUBISHI_STYLE_LIFT_BUTTONS.get()));
                         output.accept(new ItemStack(MtryumItems.TK_STYLE_LIFT_BUTTONS.get()));
                         output.accept(new ItemStack(MtryumItems.OTIS3_STYLE_LIFT_BUTTONS.get()));
+                        output.accept(new ItemStack(MtryumItems.KONE_MONOSPACE_LIFT_BUTTONS.get()));
                         output.accept(new ItemStack(MtryumItems.OPAQUE_LIFT_DOOR_1.get()));
                         output.accept(new ItemStack(MtryumItems.GLASS_LIFT_DOOR_1.get()));
                     })

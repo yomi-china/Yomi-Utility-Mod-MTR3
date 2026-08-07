@@ -13,6 +13,7 @@ import dev.yomi.mtryum.render.RenderGlassLiftDoor;
 import dev.yomi.mtryum.render.RenderMLFM;
 import dev.yomi.mtryum.render.RenderOpaqueLiftDoor;
 import dev.yomi.mtryum.render.RendererCustomFont;
+import dev.yomi.mtryum.render.RendererKoneMonospaceLiftButtons;
 import dev.yomi.mtryum.render.RendererLiftArrivalLight;
 import dev.yomi.mtryum.render.RendererMitsubishiStyleLiftButtons;
 import dev.yomi.mtryum.render.RendererOTIS3StyleLiftButtons;
@@ -48,6 +49,7 @@ public final class MtryumFabricClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlock(MtryumBlocks.MITSUBISHI_STYLE_LIFT_BUTTONS.get(), RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(MtryumBlocks.TK_STYLE_LIFT_BUTTONS.get(), RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(MtryumBlocks.OTIS3_STYLE_LIFT_BUTTONS.get(), RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(MtryumBlocks.KONE_MONOSPACE_LIFT_BUTTONS.get(), RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(MtryumBlocks.OPAQUE_LIFT_DOOR_1.get(), RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(MtryumBlocks.GLASS_LIFT_DOOR_1.get(), RenderType.cutout());
 
@@ -74,6 +76,10 @@ public final class MtryumFabricClient implements ClientModInitializer {
         BlockEntityRenderers.register(
                 MtryumBlockEntities.OTIS3_STYLE_LIFT_BUTTONS_ENTITY.get(),
                 context -> new RendererOTIS3StyleLiftButtons()
+        );
+        BlockEntityRenderers.register(
+                MtryumBlockEntities.KONE_MONOSPACE_LIFT_BUTTONS_ENTITY.get(),
+                context -> new RendererKoneMonospaceLiftButtons()
         );
         BlockEntityRenderers.register(
                 MtryumBlockEntities.OPAQUE_LIFT_DOOR_TILE_ENTITY.get(),

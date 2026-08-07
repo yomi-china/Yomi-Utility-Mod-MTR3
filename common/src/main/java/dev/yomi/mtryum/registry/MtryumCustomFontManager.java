@@ -40,6 +40,7 @@ public class MtryumCustomFontManager implements ResourceManagerReloadListener {
             loadFont("mitsubishi-modern", "assets/mtryum/fonts/mitsubishi-modern.ttf", 80);
             loadFont("old-thyssenkrupp", "assets/mtryum/fonts/old-thyssenkrupp.ttf", 60);
             loadFont("otis-series-1", "assets/mtryum/fonts/otis-series-1.ttf", 60);
+            loadFont("kone-57-segment-lcd", "assets/mtryum/fonts/kone-57-segment-lcd.otf", 90);
 
             Mtryum.LOGGER.info("Font initialization complete! Loaded {} fonts", fontCache.size());
         } catch (Exception e) {
