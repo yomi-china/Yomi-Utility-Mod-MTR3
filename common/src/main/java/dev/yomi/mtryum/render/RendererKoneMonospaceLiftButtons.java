@@ -21,7 +21,6 @@ public class RendererKoneMonospaceLiftButtons extends RendererAbstractLiftButton
         this.buttonPressedTexture = KONE_BUTTON_PRESSED;
         this.arrowTexture = MONOSPACE_ARROW;
         this.floorNumberColor = 0xFFFFFFFF;
-        this.arrowColor = 0xFFFFFFFF;
         this.buttonTintColor = 0xFFFFFF;
         this.fontName = "kone-57-segment-lcd";
         this.defaultFloorText = "--";
@@ -32,14 +31,13 @@ public class RendererKoneMonospaceLiftButtons extends RendererAbstractLiftButton
         this.buttonUpY = 0.48f;
         this.buttonDownY = 0.35f;
         this.buttonSize = 0.068f;
-        this.arrowWidth = 0.125f;
-        this.arrowHeight = 0.125f;
+        this.arrowWidth = 0.115f;
+        this.arrowHeight = 0.115f;
         this.depthOffset = 0.002f;
-        this.floorScaleTwoChars = 0.001f;
+        this.floorScaleTwoChars = 0.0012f;
         this.floorScaleThreeChars = 0.00085f;
         this.floorScaleExtraReduction = 0.0001f;
         this.floorScaleMin = 0.0001f;
-        this.arrowScale = 0.0008f;
         this.arrowRenderMode = ArrowRenderMode.TEXTURE;
         this.singleButtonOffset = 0.06f;
         this.enableCustomSpacing = true;

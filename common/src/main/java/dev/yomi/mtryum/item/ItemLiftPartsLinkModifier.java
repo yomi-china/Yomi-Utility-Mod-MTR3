@@ -1,5 +1,6 @@
 package dev.yomi.mtryum.item;
 
+import dev.yomi.mtryum.block.AbstractLiftArrivalLightBlock;
 import mtr.CreativeModeTabs;
 import mtr.block.BlockLiftButtons;
 import mtr.block.BlockLiftPanelBase;
@@ -38,9 +39,11 @@ public class ItemLiftPartsLinkModifier extends ItemBlockClickingBase {
         final boolean startIsFloor = blockStart instanceof BlockLiftTrackFloor;
         final boolean endIsFloor = blockEnd instanceof BlockLiftTrackFloor;
         final boolean startIsParts = blockStart instanceof BlockLiftButtons
-                || blockStart instanceof BlockLiftPanelBase;
+                || blockStart instanceof BlockLiftPanelBase
+                || blockStart instanceof AbstractLiftArrivalLightBlock;
         final boolean endIsParts = blockEnd instanceof BlockLiftButtons
-                || blockEnd instanceof BlockLiftPanelBase;
+                || blockEnd instanceof BlockLiftPanelBase
+                || blockEnd instanceof AbstractLiftArrivalLightBlock;
 
         if ((startIsFloor && endIsParts) || (startIsParts && endIsFloor)) {
             final BlockPos posFloor = startIsFloor ? posStart : posEnd;
@@ -63,6 +66,7 @@ public class ItemLiftPartsLinkModifier extends ItemBlockClickingBase {
         final Block block = context.getLevel().getBlockState(context.getClickedPos()).getBlock();
         return block instanceof BlockLiftTrackFloor
                 || block instanceof BlockLiftButtons
-                || block instanceof BlockLiftPanelBase;
+                || block instanceof BlockLiftPanelBase
+                || block instanceof AbstractLiftArrivalLightBlock;
     }
 }

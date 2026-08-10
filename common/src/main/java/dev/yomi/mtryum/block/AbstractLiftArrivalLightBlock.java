@@ -1,6 +1,10 @@
 package dev.yomi.mtryum.block;
 
 import mtr.block.BlockLiftPanelBase;
+import mtr.block.IBlock;
+import mtr.mappings.BlockDirectionalMapper;
+import mtr.mappings.BlockEntityMapper;
+import mtr.mappings.EntityBlockMapper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,9 +22,12 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -32,7 +39,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.List;
 
-public abstract class AbstractLiftArrivalLightBlock extends BlockLiftPanelBase {
+public abstract class AbstractLiftArrivalLightBlock extends BlockDirectionalMapper implements EntityBlockMapper {
 
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<Position> POSITION = EnumProperty.create("position", Position.class);
@@ -41,7 +48,10 @@ public abstract class AbstractLiftArrivalLightBlock extends BlockLiftPanelBase {
     protected static final ResourceLocation BRUSH_ITEM_ID = new ResourceLocation("mtr", "brush");
 
     public AbstractLiftArrivalLightBlock() {
-        super(false, true);
+        super(BlockBehaviour.Properties.of()
+                .requiresCorrectToolForDrops()
+                .strength(2.0f)
+                .lightLevel(state -> state.getValue(LIT) ? 8 : 0));
         registerDefaultState(defaultBlockState()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(POSITION, Position.CENTER)
@@ -52,6 +62,14 @@ public abstract class AbstractLiftArrivalLightBlock extends BlockLiftPanelBase {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, POSITION, LIT);
+    }
+
+    @Override
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
+        if (direction == IBlock.getSideDirection(state) && !neighborState.is(this)) {
+            return Blocks.AIR.defaultBlockState();
+        }
+        return state;
     }
 
     @Override
@@ -82,7 +100,19 @@ public abstract class AbstractLiftArrivalLightBlock extends BlockLiftPanelBase {
                     currentPosition == Position.CENTER ? Position.RIGHT : Position.CENTER));
             return InteractionResult.SUCCESS;
         }
-        return super.use(state, world, pos, player, hand, hit);
+        if (world.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+        if (player.isHolding(mtr.Items.LIFT_BUTTONS_LINK_CONNECTOR.get())
+                || player.isHolding(mtr.Items.LIFT_BUTTONS_LINK_REMOVER.get())) {
+            return InteractionResult.PASS;
+        }
+        return InteractionResult.FAIL;
+    }
+
+    @Override
+    public <T extends BlockEntityMapper> void tick(Level world, BlockPos pos, T blockEntity) {
+        BlockLiftPanelBase.TileEntityLiftPanel1Base.tick(world, pos, blockEntity);
     }
 
     @Override
