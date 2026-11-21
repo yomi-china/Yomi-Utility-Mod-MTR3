@@ -1,14 +1,14 @@
 package dev.yomi.mtryum.registry;
 
-import net.minecraft.client.renderer.item.ClampedItemPropertyFunction;
+import net.minecraft.client.renderer.item.ItemPropertyFunction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 
 public class MtryumItemProperties {
-    
+
     @FunctionalInterface
     public interface PropertyRegistrar {
-        void register(Item item, ResourceLocation id, ClampedItemPropertyFunction function);
+        void register(Item item, ResourceLocation id, ItemPropertyFunction function);
     }
 
     public static void registerAll(PropertyRegistrar registrar) {

@@ -40,7 +40,9 @@ public final class MtryumFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         Mtryum.initClient();
-        MtryumItemProperties.registerAll(ItemProperties::register);
+        MtryumItemProperties.registerAll((item, id, function) ->
+                ItemProperties.register(item, id, function::call)
+        );
 
         BlockRenderLayerMap.INSTANCE.putBlock(MtryumBlocks.LIFT_ARRIVAL_LIGHT_BLOCK.get(), RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(MtryumBlocks.LIFT_ARRIVAL_SOUND_PLAYER_BLOCK.get(), RenderType.cutout());

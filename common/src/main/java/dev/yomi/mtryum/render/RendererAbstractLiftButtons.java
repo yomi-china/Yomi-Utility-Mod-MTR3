@@ -397,19 +397,17 @@ public abstract class RendererAbstractLiftButtons<T extends BlockEntity> impleme
         float minY = centerY - h / 2;
         float maxY = centerY + h / 2;
 
-        VertexConsumer vc = vertexConsumers.getBuffer(RenderType.entityCutout(arrowTexture));
+        VertexConsumer vc = vertexConsumers.getBuffer(RenderType.text(arrowTexture));
         if (rotateArrow) {
             matrices.translate(centerX, (minY + maxY) / 2f, 0);
             matrices.mulPose(Axis.ZP.rotationDegrees(180));
             matrices.translate(-centerX, -(minY + maxY) / 2f, 0);
         }
         var m = matrices.last().pose();
-        var n = matrices.last().normal();
-        float nz = 1f;
-        vc.vertex(m, minX, minY, depthOffset).color(255,255,255,255).uv(0,1).overlayCoords(overlay).uv2(LightTexture.FULL_BRIGHT).normal(n,0,0,nz).endVertex();
-        vc.vertex(m, minX, maxY, depthOffset).color(255,255,255,255).uv(0,0).overlayCoords(overlay).uv2(LightTexture.FULL_BRIGHT).normal(n,0,0,nz).endVertex();
-        vc.vertex(m, maxX, maxY, depthOffset).color(255,255,255,255).uv(1,0).overlayCoords(overlay).uv2(LightTexture.FULL_BRIGHT).normal(n,0,0,nz).endVertex();
-        vc.vertex(m, maxX, minY, depthOffset).color(255,255,255,255).uv(1,1).overlayCoords(overlay).uv2(LightTexture.FULL_BRIGHT).normal(n,0,0,nz).endVertex();
+        vc.vertex(m, minX, minY, depthOffset).color(255,255,255,255).uv(0,1).uv2(LightTexture.FULL_BRIGHT).endVertex();
+        vc.vertex(m, minX, maxY, depthOffset).color(255,255,255,255).uv(0,0).uv2(LightTexture.FULL_BRIGHT).endVertex();
+        vc.vertex(m, maxX, maxY, depthOffset).color(255,255,255,255).uv(1,0).uv2(LightTexture.FULL_BRIGHT).endVertex();
+        vc.vertex(m, maxX, minY, depthOffset).color(255,255,255,255).uv(1,1).uv2(LightTexture.FULL_BRIGHT).endVertex();
         matrices.popPose();
     }
 
@@ -433,7 +431,10 @@ public abstract class RendererAbstractLiftButtons<T extends BlockEntity> impleme
                                   float minY, float maxY, boolean isPressed, boolean rotate180,
                                   int light, int overlay, Direction facing) {
         ResourceLocation tex = isPressed ? buttonPressedTexture : buttonNormalTexture;
-        VertexConsumer vc = vertexConsumers.getBuffer(RenderType.entityCutout(tex));
+        // 按下：用 text 渲染类型（无方向光）+ FULL_BRIGHT，保持按下贴图原亮度；
+        // 未按下：仍用 entityCutout + 世界光，正常受环境明暗影响。
+        VertexConsumer vc = vertexConsumers.getBuffer(
+                isPressed ? RenderType.text(tex) : RenderType.entityCutout(tex));
 
         float cx = buttonX, hw = buttonSize / 2;
         float minX = cx - hw, maxX = cx + hw;
@@ -449,15 +450,22 @@ public abstract class RendererAbstractLiftButtons<T extends BlockEntity> impleme
             matrices.translate(-cx, -cy, 0);
         }
         var m = matrices.last().pose();
-        var n = matrices.last().normal();
-        float nz = 1f;
         int r = (buttonTintColor >> 16) & 0xFF;
         int g = (buttonTintColor >> 8) & 0xFF;
         int b = buttonTintColor & 0xFF;
-        vc.vertex(m, minX, minY, depthOffset).color(r,g,b,255).uv(uStart,1).overlayCoords(overlay).uv2(light).normal(n,0,0,nz).endVertex();
-        vc.vertex(m, minX, maxY, depthOffset).color(r,g,b,255).uv(uStart,0).overlayCoords(overlay).uv2(light).normal(n,0,0,nz).endVertex();
-        vc.vertex(m, maxX, maxY, depthOffset).color(r,g,b,255).uv(uEnd,0).overlayCoords(overlay).uv2(light).normal(n,0,0,nz).endVertex();
-        vc.vertex(m, maxX, minY, depthOffset).color(r,g,b,255).uv(uEnd,1).overlayCoords(overlay).uv2(light).normal(n,0,0,nz).endVertex();
+        if (isPressed) {
+            vc.vertex(m, minX, minY, depthOffset).color(r,g,b,255).uv(uStart,1).uv2(LightTexture.FULL_BRIGHT).endVertex();
+            vc.vertex(m, minX, maxY, depthOffset).color(r,g,b,255).uv(uStart,0).uv2(LightTexture.FULL_BRIGHT).endVertex();
+            vc.vertex(m, maxX, maxY, depthOffset).color(r,g,b,255).uv(uEnd,0).uv2(LightTexture.FULL_BRIGHT).endVertex();
+            vc.vertex(m, maxX, minY, depthOffset).color(r,g,b,255).uv(uEnd,1).uv2(LightTexture.FULL_BRIGHT).endVertex();
+        } else {
+            var n = matrices.last().normal();
+            float nz = 1f;
+            vc.vertex(m, minX, minY, depthOffset).color(r,g,b,255).uv(uStart,1).overlayCoords(overlay).uv2(light).normal(n,0,0,nz).endVertex();
+            vc.vertex(m, minX, maxY, depthOffset).color(r,g,b,255).uv(uStart,0).overlayCoords(overlay).uv2(light).normal(n,0,0,nz).endVertex();
+            vc.vertex(m, maxX, maxY, depthOffset).color(r,g,b,255).uv(uEnd,0).overlayCoords(overlay).uv2(light).normal(n,0,0,nz).endVertex();
+            vc.vertex(m, maxX, minY, depthOffset).color(r,g,b,255).uv(uEnd,1).overlayCoords(overlay).uv2(light).normal(n,0,0,nz).endVertex();
+        }
         matrices.popPose();
     }
 
