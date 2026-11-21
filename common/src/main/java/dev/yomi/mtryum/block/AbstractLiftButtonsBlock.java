@@ -160,12 +160,20 @@ public abstract class AbstractLiftButtonsBlock extends BlockLiftButtons {
         final boolean unlocked = IBlock.getStatePropertySafe(state, UNLOCKED);
         if (unlocked) {
             final double y = hit.getLocation().y;
-            final boolean topHalfClicked = y - Math.floor(y) > 0.25;
+            final boolean topHalfClicked = y - Math.floor(y) > getUpButtonThresholdY();
             LiftInstructions.addInstruction(world, pos, topHalfClicked);
             return InteractionResult.SUCCESS;
         } else {
             return InteractionResult.FAIL;
         }
+    }
+
+    /**
+     * 点击位置高于该 y 值时触发上召，否则触发下召。
+     * 默认 0.25 适配按钮位置较靠近的老样式；按钮位置不同的样式可以覆盖。
+     */
+    protected double getUpButtonThresholdY() {
+        return 0.25;
     }
 
     public abstract BlockEntityType<? extends BlockEntityMapper> getBlockEntityType();

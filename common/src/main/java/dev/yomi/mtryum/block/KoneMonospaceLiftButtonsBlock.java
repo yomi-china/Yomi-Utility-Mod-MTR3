@@ -13,8 +13,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class KoneMonospaceLiftButtonsBlock extends AbstractLiftButtonsBlock {
 
-    private static final VoxelShape SHAPE_SINGLE = Block.box(6.5, 1, 0, 9.5, 14, 0.1);
-    private static final VoxelShape SHAPE_DUAL = Block.box(5, 1, 0, 11, 14, 0.1);
+    private static final VoxelShape SHAPE_SINGLE = Block.box(6.5, 3, 0, 9.5, 12, 0.1);
+    private static final VoxelShape SHAPE_DUAL = Block.box(5.5, 3, 0, 10.5, 12, 0.1);
 
     @Override
     public BlockEntityType<? extends BlockEntityMapper> getBlockEntityType() {
@@ -29,6 +29,13 @@ public class KoneMonospaceLiftButtonsBlock extends AbstractLiftButtonsBlock {
     @Override
     protected VoxelShape getSingleBaseShape() {
         return SHAPE_SINGLE;
+    }
+
+    @Override
+    protected double getUpButtonThresholdY() {
+        // 与渲染保持一致：上按钮中心 world y = buttonUpY(0.79) + baseYOffset(-0.135) = 0.655，
+        // 下按钮中心 = buttonDownY(0.41) - 0.135 = 0.275，取两者中点作为上/下召分界。
+        return 0.465;
     }
 
     @Override

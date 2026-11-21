@@ -176,22 +176,11 @@ public class RendererCustomFont {
         int blue = color & 0xFF;
         if (alpha == 0) alpha = 255;
 
-        float totalWidth = 0;
+        float totalWidth = measureText(text, scale, fontName, characterSpacing, letterSpacingFactor);
         float spacingFactor = 0.8f;
 
         if (letterSpacingFactor != 1.0f) {
             spacingFactor *= letterSpacingFactor;
-        }
-
-        for (int i = 0; i < text.length(); i++) {
-            char c = text.charAt(i);
-            CharInfo info = renderer.charMap.get(c);
-            if (info == null) continue;
-            totalWidth += info.width * scale * spacingFactor;
-
-            if (i < text.length() - 1) {
-                totalWidth += characterSpacing * scale;
-            }
         }
 
         float currentX = centered ? x - totalWidth / 2 : x;
@@ -253,6 +242,32 @@ public class RendererCustomFont {
                 currentX += characterSpacing * scale;
             }
         }
+    }
+
+    public static float measureText(String text, float scale, String fontName,
+                                    float characterSpacing, float letterSpacingFactor) {
+        if (text == null || text.isEmpty()) return 0f;
+
+        RendererCustomFont renderer = getInstance(fontName);
+        if (!renderer.initialized) {
+            renderer.initialize();
+        }
+
+        float spacingFactor = 0.8f;
+        if (letterSpacingFactor != 1.0f) {
+            spacingFactor *= letterSpacingFactor;
+        }
+
+        float totalWidth = 0f;
+        for (int i = 0; i < text.length(); i++) {
+            CharInfo info = renderer.charMap.get(text.charAt(i));
+            if (info == null) continue;
+            totalWidth += info.width * scale * spacingFactor;
+            if (i < text.length() - 1) {
+                totalWidth += characterSpacing * scale;
+            }
+        }
+        return totalWidth;
     }
 
     private static class CharInfo {

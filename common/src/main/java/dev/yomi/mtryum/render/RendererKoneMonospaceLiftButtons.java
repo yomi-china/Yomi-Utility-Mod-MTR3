@@ -28,8 +28,8 @@ public class RendererKoneMonospaceLiftButtons extends RendererAbstractLiftButton
         this.floorNumberY = 0.61f;
         this.floorNumberXOffset = 0.5f;
         this.arrowY = 0.66f;
-        this.buttonUpY = 0.84f;
-        this.buttonDownY = 0.35f;
+        this.buttonUpY = 0.79f;
+        this.buttonDownY = 0.41f;
         this.buttonSize = 0.068f;
         this.arrowWidth = 0.05f;
         this.arrowHeight = 0.05f;
@@ -39,24 +39,23 @@ public class RendererKoneMonospaceLiftButtons extends RendererAbstractLiftButton
         this.floorScaleExtraReduction = 0.0001f;
         this.floorScaleMin = 0.0001f;
         this.arrowRenderMode = ArrowRenderMode.TEXTURE;
-        this.singleButtonOffset = 0.06f;
+        this.singleButtonOffset = 0.0f;
         this.enableCustomSpacing = true;
         this.characterSpacing = 2.0f;
         this.letterSpacingFactor = 1.0f;
 
-        this.linkR = 255;
-        this.linkG = 140;
-        this.linkB = 0;
+        this.linkR = 200;
+        this.linkG = 200;
+        this.linkB = 255;
 
         // 双电梯参数
-        this.dualDisplayOffset = 0.095f;
+        this.dualDisplayOffset = 0.055f;
         this.dualFloorScaleTwoChars = 0.0009f;
         this.dualFloorScaleThreeChars = 0.00085f;
         this.dualFloorScaleExtraReduction = 0.0001f;
         this.dualFloorScaleMin = 0.0001f;
-        this.dualArrowScale = 0.0008f;
-        this.dualArrowWidth = 0.125f;
-        this.dualArrowHeight = 0.125f;
+        this.dualArrowWidth = 0.05f;
+        this.dualArrowHeight = 0.05f;
     }
 
     @NotNull

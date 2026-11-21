@@ -297,7 +297,9 @@ public abstract class RendererAbstractLiftButtons<T extends BlockEntity> impleme
                                           int light, int overlay,
                                           LiftDisplayEntry left, LiftDisplayEntry right,
                                           Direction facing) {
-        float leftX = 0.5f - dualDisplayOffset;
+        final float leftX = 0.5f - dualDisplayOffset;
+        final float rightX = 0.5f + dualDisplayOffset;
+
         renderFloorNumberAt(matrices, vertexConsumers,
                 processFloorNumber(left.floorNumber), light,
                 leftX, floorNumberY,
@@ -307,7 +309,6 @@ public abstract class RendererAbstractLiftButtons<T extends BlockEntity> impleme
                     leftX, arrowY, true);
         }
 
-        float rightX = 0.5f + dualDisplayOffset;
         renderFloorNumberAt(matrices, vertexConsumers,
                 processFloorNumber(right.floorNumber), light,
                 rightX, floorNumberY,
