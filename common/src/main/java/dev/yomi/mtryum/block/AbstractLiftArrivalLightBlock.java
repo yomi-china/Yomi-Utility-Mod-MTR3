@@ -2,6 +2,7 @@ package dev.yomi.mtryum.block;
 
 import mtr.block.BlockLiftPanelBase;
 import mtr.block.IBlock;
+import mtr.item.ItemBlockClickingBase;
 import mtr.mappings.BlockDirectionalMapper;
 import mtr.mappings.BlockEntityMapper;
 import mtr.mappings.EntityBlockMapper;
@@ -100,12 +101,11 @@ public abstract class AbstractLiftArrivalLightBlock extends BlockDirectionalMapp
                     currentPosition == Position.CENTER ? Position.RIGHT : Position.CENTER));
             return InteractionResult.SUCCESS;
         }
+        if (stack.getItem() instanceof ItemBlockClickingBase) {
+            return InteractionResult.PASS;
+        }
         if (world.isClientSide) {
             return InteractionResult.SUCCESS;
-        }
-        if (player.isHolding(mtr.Items.LIFT_BUTTONS_LINK_CONNECTOR.get())
-                || player.isHolding(mtr.Items.LIFT_BUTTONS_LINK_REMOVER.get())) {
-            return InteractionResult.PASS;
         }
         return InteractionResult.FAIL;
     }
