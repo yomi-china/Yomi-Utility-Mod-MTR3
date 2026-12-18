@@ -74,3 +74,28 @@ subprojects {
         }
     }
 }
+
+tasks.register('release') {
+    group = 'build'
+    description = 'Builds both platform jars and copies them to build/releases with release names.'
+    dependsOn ':fabric:remapJar', ':forge:remapJar'
+
+    doLast {
+        File releaseDir = layout.buildDirectory.dir('releases').get().asFile
+        java.nio.file.Files.createDirectories(releaseDir.toPath())
+
+        ['fabric', 'forge'].each { String platform ->
+            def remapJar = rootProject.project(":${platform}").tasks.named('remapJar').get()
+            File sourceJar = remapJar.archiveFile.get().asFile
+            if (!sourceJar.isFile()) {
+                throw new GradleException("Release jar not found: ${sourceJar}")
+            }
+
+            String targetName = "MTR-YUM-${platform}-${rootProject.minecraft_version}-${rootProject.mod_version}.jar"
+            File targetJar = new File(releaseDir, targetName)
+            java.nio.file.Files.copy(sourceJar.toPath(), targetJar.toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            logger.lifecycle("Release jar: ${targetJar}")
+        }
+    }
+}
