@@ -70,5 +70,13 @@
   "tooltip.mtryum.lift_attr_copy.line1": "スニーク+右クリック：エレベーターの全属性をコピー",
   "tooltip.mtryum.lift_attr_copy.line2": "右クリック：保存された属性を貼り付け",
   "tooltip.mtryum.lift_attr_copy.has_data": "状態：属性コピー済み",
-  "tooltip.mtryum.lift_attr_copy.no_data": "状態：空（属性なし）"
+  "tooltip.mtryum.lift_attr_copy.no_data": "状態：空（属性なし）",
+  "screen.mtryum.color_code": "カラーコード",
+  "screen.mtryum.color_code_hint": "カラーコード (一般的: 白FFFFFF, 赤FF0000)",
+  "screen.mtryum.arrow_style_hint": "矢印スタイル（数字を入力）",
+  "screen.mtryum.style_1": "スタイル1",
+  "screen.mtryum.style_2": "スタイル2",
+  "screen.mtryum.confirm": "確認",
+  "screen.mtryum.locked": "ロック済み",
+  "screen.mtryum.unlocked": "ロック解除"
 }

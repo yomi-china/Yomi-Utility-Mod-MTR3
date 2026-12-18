@@ -44,7 +44,7 @@ public class TKClassicFloorMonitorScreen extends Screen {
                 this.width / 2 - 100,
                 this.height / 2 - 20,
                 200, 20,
-                Component.literal("颜色代码")
+                Component.translatable("screen.mtryum.color_code")
         );
         colorInput.setMaxLength(6);
         colorInput.setValue(String.format("%06X", currentColor));
@@ -52,7 +52,7 @@ public class TKClassicFloorMonitorScreen extends Screen {
 
         // 创建确认按钮
         Button confirmButton = Button.builder(
-                Component.literal("确认"),
+                Component.translatable("screen.mtryum.confirm"),
                 button -> saveAndClose()
         ).bounds(
                 this.width / 2 - 50,
@@ -62,7 +62,7 @@ public class TKClassicFloorMonitorScreen extends Screen {
         addRenderableWidget(confirmButton);
 
         style1Button = Button.builder(
-                Component.literal("样式1"),
+                Component.translatable("screen.mtryum.style_1"),
                 button -> setStyle(1)
         ).bounds(
                 this.width / 2 - 105,
@@ -72,7 +72,7 @@ public class TKClassicFloorMonitorScreen extends Screen {
         addRenderableWidget(style1Button);
 
         style2Button = Button.builder(
-                Component.literal("样式2"),
+                Component.translatable("screen.mtryum.style_2"),
                 button -> setStyle(2)
         ).bounds(
                 this.width / 2 + 5,
@@ -83,7 +83,7 @@ public class TKClassicFloorMonitorScreen extends Screen {
 
         // 创建锁定按钮
         lockButton = Button.builder(
-                Component.literal(isLocked ? "已锁定" : "已解锁"),
+                Component.translatable(isLocked ? "screen.mtryum.locked" : "screen.mtryum.unlocked"),
                 button -> toggleLock()
         ).bounds(
                 this.width / 2 - 50,
@@ -114,7 +114,7 @@ public class TKClassicFloorMonitorScreen extends Screen {
     private void toggleLock() {
         LiftFloorMonitorPacket.sendToggleLock(pos);
         isLocked = !isLocked;
-        lockButton.setMessage(Component.literal(isLocked ? "已锁定" : "已解锁"));
+        lockButton.setMessage(Component.translatable(isLocked ? "screen.mtryum.locked" : "screen.mtryum.unlocked"));
     }
 
     private void updateButtonStyles() {
@@ -139,14 +139,14 @@ public class TKClassicFloorMonitorScreen extends Screen {
         // 绘制说明文本
         guiGraphics.drawString(
                 this.font,
-                "颜色代码 (常用: 白FFFFFF, 红FF0000)",
+                Component.translatable("screen.mtryum.color_code_hint"),
                 this.width / 2 - 100,
                 this.height / 2 - 40,
                 0xAAAAAA
         );
         guiGraphics.drawString(
                 this.font,
-                "箭头样式（输入数字）",
+                Component.translatable("screen.mtryum.arrow_style_hint"),
                 this.width / 2 - 100,
                 this.height / 2 + 25,
                 0xAAAAAA

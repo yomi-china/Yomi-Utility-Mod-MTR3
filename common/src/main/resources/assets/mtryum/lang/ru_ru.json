@@ -70,5 +70,13 @@
   "tooltip.mtryum.lift_attr_copy.line1": "Shift+Right-Click a lift track: Copy all lift attributes",
   "tooltip.mtryum.lift_attr_copy.line2": "Right-Click a lift track: Paste stored attributes",
   "tooltip.mtryum.lift_attr_copy.has_data": "Status: Attributes copied",
-  "tooltip.mtryum.lift_attr_copy.no_data": "Status: Empty (no attributes)"
+  "tooltip.mtryum.lift_attr_copy.no_data": "Status: Empty (no attributes)",
+  "screen.mtryum.color_code": "Цветовой код",
+  "screen.mtryum.color_code_hint": "Цветовой код (Часто: Белый FFFFFF, Красный FF0000)",
+  "screen.mtryum.arrow_style_hint": "Стиль стрелки (Введите число)",
+  "screen.mtryum.style_1": "Стиль 1",
+  "screen.mtryum.style_2": "Стиль 2",
+  "screen.mtryum.confirm": "Подтвердить",
+  "screen.mtryum.locked": "Заблокировано",
+  "screen.mtryum.unlocked": "Разблокировано"
 }

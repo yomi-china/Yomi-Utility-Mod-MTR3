@@ -70,5 +70,13 @@
   "tooltip.mtryum.lift_attr_copy.line1": "潜行+右键电梯轨道：复制电梯全部属性",
   "tooltip.mtryum.lift_attr_copy.line2": "右键电梯轨道：粘贴已存储的属性",
   "tooltip.mtryum.lift_attr_copy.has_data": "状态：已复制属性",
-  "tooltip.mtryum.lift_attr_copy.no_data": "状态：空（无属性数据）"
+  "tooltip.mtryum.lift_attr_copy.no_data": "状态：空（无属性数据）",
+  "screen.mtryum.color_code": "颜色代码",
+  "screen.mtryum.color_code_hint": "颜色代码 (常用: 白FFFFFF, 红FF0000)",
+  "screen.mtryum.arrow_style_hint": "箭头样式（输入数字）",
+  "screen.mtryum.style_1": "样式1",
+  "screen.mtryum.style_2": "样式2",
+  "screen.mtryum.confirm": "确认",
+  "screen.mtryum.locked": "已锁定",
+  "screen.mtryum.unlocked": "已解锁"
 }

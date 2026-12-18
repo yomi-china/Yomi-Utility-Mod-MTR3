@@ -70,5 +70,13 @@
   "tooltip.mtryum.lift_attr_copy.line1": "潛行右擊升階軌：鈔升階全屬性",
   "tooltip.mtryum.lift_attr_copy.line2": "右擊升階軌：貼入所儲屬性",
   "tooltip.mtryum.lift_attr_copy.has_data": "狀：已鈔屬性",
-  "tooltip.mtryum.lift_attr_copy.no_data": "狀：虛（無屬性）"
+  "tooltip.mtryum.lift_attr_copy.no_data": "狀：虛（無屬性）",
+  "screen.mtryum.color_code": "色碼",
+  "screen.mtryum.color_code_hint": "色碼（常用：白FFFFFF，赤FF0000）",
+  "screen.mtryum.arrow_style_hint": "箭式（輸入數字）",
+  "screen.mtryum.style_1": "樣式一",
+  "screen.mtryum.style_2": "樣式二",
+  "screen.mtryum.confirm": "確認",
+  "screen.mtryum.locked": "已鎖",
+  "screen.mtryum.unlocked": "已解"
 }

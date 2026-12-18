@@ -70,5 +70,13 @@
   "tooltip.mtryum.lift_attr_copy.line1": "Shift+Right-Click a lift track: Copy all lift attributes",
   "tooltip.mtryum.lift_attr_copy.line2": "Right-Click a lift track: Paste stored attributes",
   "tooltip.mtryum.lift_attr_copy.has_data": "Status: Attributes copied",
-  "tooltip.mtryum.lift_attr_copy.no_data": "Status: Empty (no attributes)"
+  "tooltip.mtryum.lift_attr_copy.no_data": "Status: Empty (no attributes)",
+  "screen.mtryum.color_code": "Color Code",
+  "screen.mtryum.color_code_hint": "Color Code (Common: White FFFFFF, Red FF0000)",
+  "screen.mtryum.arrow_style_hint": "Arrow Style (Enter Number)",
+  "screen.mtryum.style_1": "Style 1",
+  "screen.mtryum.style_2": "Style 2",
+  "screen.mtryum.confirm": "Confirm",
+  "screen.mtryum.locked": "Locked",
+  "screen.mtryum.unlocked": "Unlocked"
 }

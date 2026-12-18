@@ -70,5 +70,13 @@
   "tooltip.mtryum.lift_attr_copy.line1": "潛行+右鍵電梯軌道：複製電梯全部屬性",
   "tooltip.mtryum.lift_attr_copy.line2": "右鍵電梯軌道：貼上已儲存的屬性",
   "tooltip.mtryum.lift_attr_copy.has_data": "狀態：已複製屬性",
-  "tooltip.mtryum.lift_attr_copy.no_data": "狀態：空（無屬性資料）"
+  "tooltip.mtryum.lift_attr_copy.no_data": "狀態：空（無屬性資料）",
+  "screen.mtryum.color_code": "顏色代碼",
+  "screen.mtryum.color_code_hint": "顏色代碼 (常用: 白FFFFFF, 紅FF0000)",
+  "screen.mtryum.arrow_style_hint": "箭頭樣式（輸入數字）",
+  "screen.mtryum.style_1": "樣式1",
+  "screen.mtryum.style_2": "樣式2",
+  "screen.mtryum.confirm": "確認",
+  "screen.mtryum.locked": "已鎖定",
+  "screen.mtryum.unlocked": "已解鎖"
 }
